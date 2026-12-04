@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adventskalender Normalverteilung · Mathematik Q13</title>
+  <meta name="description" content="24 Übungsaufgaben zur Normalverteilung (Q13, LehrplanPLUS Bayern) als Adventskalender – mit Tipps, ausführlichen Lösungen und PDF-Download.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="kicker">Mathematik Q13 · Stochastik</p>
+      <h1>Adventskalender <span>Normalverteilung</span></h1>
+      <p class="sub">24 Türchen, 4 Kapitel, 3 Niveaus. Öffne die Türchen in beliebiger Reihenfolge, nutze die Tipps und schalte mit jeder gelösten Aufgabe eine Belohnung frei.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel status">
+      <div class="progress-box">
+        <div class="progress-label"><span id="progress-text">0 von 24 Türchen gelöst</span></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+      <div class="word-box">
+        <h2>Lösungswort</h2>
+        <div id="solution-word" class="solution-word" aria-live="polite"></div>
+        <p class="small">Jedes gelöste Türchen verrät einen Buchstaben.</p>
+      </div>
+      <div class="collection-box">
+        <h2>Deine Sammlung</h2>
+        <div id="collection" class="collection"></div>
+      </div>
+    </section>
+
+    <nav class="filters" aria-label="Kapitel filtern" id="filters"></nav>
+
+    <section id="calendar" class="calendar" aria-label="Adventskalender"></section>
+
+    <section class="panel legend">
+      <div><span class="lvl lvl1">★☆☆</span> Basis (Anforderungsbereich I)</div>
+      <div><span class="lvl lvl2">★★☆</span> Fortgeschritten (Anforderungsbereich II)</div>
+      <div><span class="lvl lvl3">★★★</span> Experte (Anforderungsbereich III)</div>
+    </section>
+
+    <section class="panel tools">
+      <button class="btn" id="pdf-all">📄 Alle bearbeiteten Türchen als PDF</button>
+      <button class="btn ghost" id="reset">↺ Fortschritt zurücksetzen</button>
+      <p class="small">Dein Fortschritt wird nur in diesem Browser gespeichert. Du brauchst deinen WTR (z. B. „Kumul. Normal-V“, „Inverse Normal-V“).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Grundlage: LehrplanPLUS Mathematik Q13 (Bayern) und die Arbeitsblätter 12–14. Frohe Weihnachten! 🎄</p>
+  </footer>
+
+  <!-- Aufgaben-Dialog -->
+  <div id="task-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="task-title">
+      <button class="close" data-close aria-label="Schließen">✕</button>
+      <div id="task-content"></div>
+    </article>
+  </div>
+
+  <!-- Belohnung -->
+  <div id="reward" class="reward" hidden>
+    <div class="reward-card" role="dialog" aria-modal="true">
+      <div id="reward-content"></div>
+      <button class="btn" id="reward-close">Weiter</button>
+    </div>
+  </div>
+
+  <!-- PDF-Hinweis -->
+  <div id="pdf-busy" class="pdf-busy" hidden><div>📄 PDF wird erstellt …</div></div>
+  <div id="print-area" aria-hidden="true"></div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/auto-render.min.js"></script>
+  <script src="vendor/confetti.browser.js"></script>
+  <script src="vendor/html2pdf.bundle.min.js" defer></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
